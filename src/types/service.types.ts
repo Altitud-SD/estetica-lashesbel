@@ -3,17 +3,16 @@ export type ServiceCategory =
   | 'lifting'
   | 'cejas'
   | 'mantenimiento'
-  | 'combos';
+  | 'combos'
+  | 'otros';
 
 export interface LashService {
   id: string;
   slug: string;
   name: string;
   category: ServiceCategory;
-  description: string;
-  durationMinutes: number;
+  categoryLabel?: string;
   price: number;
-  retentionDays?: string;
   featured?: boolean;
   imageUrl?: string;
 }

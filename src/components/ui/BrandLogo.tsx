@@ -63,13 +63,11 @@ export function BrandLogo({
           </linearGradient>
         </defs>
 
-        {/* Monograma L (altura: 72u, de y=6 a y=78) */}
         <path
           d="M 20.5 6 L 38 6 L 38 8 C 34.5 8.2 33 10 33 14 L 33 71.5 C 33 74 33.8 75 36 75 L 57 75 C 64.5 74.2 69.5 68.5 72.5 59 C 71 71 65.5 78 57.5 78 L 20.5 78 L 20.5 76 C 24.5 75.8 26 74 26 70 L 26 14 C 26 10 24.5 8.2 20.5 8 Z"
           fill={`url(#${goldGradId})`}
         />
 
-        {/* Monograma B (altura: 72u, de y=38 a y=110) */}
         <path
           fillRule="evenodd"
           clipRule="evenodd"

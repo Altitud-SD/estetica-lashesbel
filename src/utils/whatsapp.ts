@@ -1,19 +1,25 @@
 import type { WhatsAppMessagePayload } from '@/types';
 
-/** Construye un enlace wa.me con mensaje personalizado codificado. */
+export function buildWhatsAppMessageText(payload: WhatsAppMessagePayload): string {
+  const greeting = payload.clientName
+    ? `Hola! Soy ${payload.clientName} y quiero solicitar un turno en LashesBel.`
+    : 'Hola! Quiero consultar por un turno en LashesBel.';
+
+  const lines = [greeting];
+
+  if (payload.serviceName) lines.push(`• Servicio: ${payload.serviceName}`);
+  if (payload.dateLabel) lines.push(`• Día: ${payload.dateLabel}`);
+  if (payload.timeLabel) lines.push(`• Horario: ${payload.timeLabel} hs`);
+  if (payload.customNote) lines.push(`• Comentario: ${payload.customNote}`);
+
+  return lines.join('\n');
+}
+
 export function buildWhatsAppUrl(
   phoneNumber: string,
   payload: WhatsAppMessagePayload,
 ): string {
   const cleanPhone = phoneNumber.replace(/\D/g, '');
-  const lines = ['Hola! Quiero consultar por un turno en LashesBel.'];
-
-  if (payload.clientName) lines.push(`Nombre: ${payload.clientName}`);
-  if (payload.serviceName) lines.push(`Servicio: ${payload.serviceName}`);
-  if (payload.dateLabel) lines.push(`Fecha: ${payload.dateLabel}`);
-  if (payload.timeLabel) lines.push(`Horario: ${payload.timeLabel}`);
-  if (payload.customNote) lines.push(`Consulta: ${payload.customNote}`);
-
-  const message = encodeURIComponent(lines.join('\n'));
+  const message = encodeURIComponent(buildWhatsAppMessageText(payload));
   return `https://wa.me/${cleanPhone}?text=${message}`;
 }

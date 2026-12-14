@@ -1,18 +1,13 @@
-import { BrandLogo, Button } from '@/components';
+import { BrandLogo, Button, ServicesSection, TurnosSection } from '@/components';
 import {
   BEFORE_AFTER_GALLERY_DATA,
-  SERVICES_DATA,
   STUDIO_CONFIG,
   TESTIMONIALS_DATA,
 } from '@/data';
-import { useBooking } from '@/hooks';
 
 export function HomePage() {
-  const { slots } = useBooking();
-
   return (
     <div className="space-y-20 py-8">
-      {/* Inicio / Portada */}
       <section id="inicio" className="space-y-6 pt-4">
         <div className="inline-flex items-center justify-center rounded-2xl bg-gradient-emerald-radial p-6 shadow-sm">
           <BrandLogo size="xl" showOrnament />
@@ -31,23 +26,10 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 1. Turnos */}
-      <section id="turnos" className="space-y-3 border-t border-stone pt-12">
-        <h2 className="text-2xl font-semibold text-emerald-deep">Turnos</h2>
-        <p className="text-sm text-muted">
-          Sección lista para calendario de turnos disponibles ({slots.length} horarios cargados) y confirmación por WhatsApp.
-        </p>
-      </section>
+      <TurnosSection />
 
-      {/* 2. Servicios */}
-      <section id="servicios" className="space-y-3 border-t border-stone pt-12">
-        <h2 className="text-2xl font-semibold text-emerald-deep">Servicios</h2>
-        <p className="text-sm text-muted">
-          Sección lista para mostrar técnicas, duración y precios ({SERVICES_DATA.length} servicios configurados).
-        </p>
-      </section>
+      <ServicesSection />
 
-      {/* 3. Experiencias (Resultados antes/después + Testimonios) */}
       <section id="experiencias" className="space-y-3 border-t border-stone pt-12">
         <h2 className="text-2xl font-semibold text-emerald-deep">Experiencias</h2>
         <p className="text-sm text-muted">
@@ -55,7 +37,6 @@ export function HomePage() {
         </p>
       </section>
 
-      {/* 4. Contacto */}
       <section id="contacto" className="space-y-3 border-t border-stone pt-12">
         <h2 className="text-2xl font-semibold text-emerald-deep">Contacto</h2>
         <p className="text-sm text-muted">
