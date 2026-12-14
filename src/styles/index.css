@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  /* Primarios de marca — Verde Esmeralda (Logo LashesBel) */
+  --color-emerald-night: #06201b;
+  --color-emerald-deep: #0c362e;
+  --color-emerald-rich: #144a40;
+  --color-emerald-soft: #1f6356;
+  --color-sage-mist: #e6efea;
+
+  /* Acentos de marca — Dorado Metálico / Champagne */
+  --color-gold-dark: #b79854;
+  --color-gold: #ebc26e;
+  --color-gold-light: #fbdf98;
+  --color-gold-tint: #fdf6e3;
+
+  /* Neutros — Fondos, bordes y tipografía */
+  --color-ivory: #faf8f4;
+  --color-sand: #f2efe8;
+  --color-stone: #e1dcd1;
+  --color-ash: #9aa39f;
+  --color-muted: #5b6763;
+  --color-ink: #161d1b;
+}
+
+:root {
+  --gradient-gold: linear-gradient(135deg, #b79854 0%, #ebc26e 45%, #fbdf98 75%, #c99f4d 100%);
+  --gradient-gold-soft: linear-gradient(135deg, #fdf6e3 0%, #f7e8c1 100%);
+  --gradient-emerald: linear-gradient(145deg, #06201b 0%, #0c362e 55%, #144a40 100%);
+  --gradient-emerald-radial: radial-gradient(circle at top right, #1f6356 0%, #0c362e 52%, #06201b 100%);
+  --gradient-ivory: linear-gradient(180deg, #faf8f4 0%, #f2efe8 100%);
+}
+
+@utility bg-gradient-gold {
+  background-image: var(--gradient-gold);
+}
+
+@utility bg-gradient-gold-soft {
+  background-image: var(--gradient-gold-soft);
+}
+
+@utility bg-gradient-emerald {
+  background-image: var(--gradient-emerald);
+}
+
+@utility bg-gradient-emerald-radial {
+  background-image: var(--gradient-emerald-radial);
+}
+
+@utility bg-gradient-ivory {
+  background-image: var(--gradient-ivory);
+}
+
+@utility text-gradient-gold {
+  background-image: var(--gradient-gold);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
