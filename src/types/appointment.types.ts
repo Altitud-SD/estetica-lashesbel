@@ -1,4 +1,4 @@
-export type SlotStatus = 'available' | 'reserved' | 'blocked';
+export type SlotStatus = 'available' | 'reserved';
 
 export interface TimeSlot {
   id: string;

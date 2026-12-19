@@ -21,7 +21,6 @@ const CATEGORY_MAP: Record<string, ServiceCategory> = {
 };
 
 const TRUTHY_TOKENS = new Set(['si', 'sí', 'true', '1', 'x', 'destacado']);
-const INACTIVE_TOKENS = new Set(['no', 'oculto', 'inactivo', 'pausado', 'false', '0']);
 
 function toSlug(value: string): string {
   return value
@@ -77,18 +76,12 @@ export function parseServicesCsv(csvText: string): LashService[] {
   const categoryIdx = headers.findIndex((h) => ['categoria', 'category', 'tipo'].includes(h));
   const priceIdx = headers.findIndex((h) => ['precio', 'price', 'valor', 'importe'].includes(h));
   const featuredIdx = headers.findIndex((h) => ['destacado', 'featured'].includes(h));
-  const activeIdx = headers.findIndex((h) => ['activo', 'estado', 'visible'].includes(h));
 
   const parsed: LashService[] = [];
 
   rows.forEach((row, index) => {
     const name = (row[nameIdx] ?? '').trim();
     if (!name) return;
-
-    if (activeIdx !== -1) {
-      const activeRaw = normalizeHeader(row[activeIdx] ?? '');
-      if (INACTIVE_TOKENS.has(activeRaw)) return;
-    }
 
     const { category, categoryLabel } = normalizeCategory(
       categoryIdx !== -1 ? (row[categoryIdx] ?? '') : '',

@@ -3,7 +3,7 @@ import { CalendarDays, MessageCircle, Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui';
 import { useBooking, useWhatsApp } from '@/hooks';
-import { buildWhatsAppMessageText, formatAppointmentDate, formatPrice } from '@/utils';
+import { formatAppointmentDate, formatPrice } from '@/utils';
 
 export function BookingForm() {
   const { draft, services, slots, selectService, updateClientInfo } = useBooking();
@@ -22,18 +22,6 @@ export function BookingForm() {
   const dateLabel = useMemo(
     () => (draft.selectedDate ? formatAppointmentDate(draft.selectedDate) : undefined),
     [draft.selectedDate],
-  );
-
-  const previewMessage = useMemo(
-    () =>
-      buildWhatsAppMessageText({
-        clientName: draft.clientName.trim() || undefined,
-        serviceName: selectedService?.name,
-        dateLabel,
-        timeLabel: selectedSlot?.time,
-        customNote: draft.notes.trim() || undefined,
-      }),
-    [draft.clientName, draft.notes, selectedService, dateLabel, selectedSlot],
   );
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -55,7 +43,6 @@ export function BookingForm() {
       serviceName: selectedService?.name,
       dateLabel,
       timeLabel: selectedSlot.time,
-      customNote: draft.notes.trim() || undefined,
     });
 
     toast.success('Abriendo WhatsApp con tu solicitud de turno.');
@@ -111,27 +98,6 @@ export function BookingForm() {
             onChange={(e) => updateClientInfo({ clientName: e.target.value })}
             className="w-full rounded-xl border border-gold-dark/30 bg-emerald-night/80 px-3.5 py-2.5 text-sm text-ivory placeholder:text-ivory/40 outline-none focus:border-gold"
           />
-        </div>
-
-        <div className="space-y-1.5">
-          <label htmlFor="booking-notes" className="block text-xs font-medium text-ivory/80">
-            Mensaje o detalle adicional (opcional)
-          </label>
-          <textarea
-            id="booking-notes"
-            rows={2}
-            placeholder="Ej: Es mi primera vez, busco un efecto natural..."
-            value={draft.notes}
-            onChange={(e) => updateClientInfo({ notes: e.target.value })}
-            className="w-full resize-none rounded-xl border border-gold-dark/30 bg-emerald-night/80 px-3.5 py-2 text-sm text-ivory placeholder:text-ivory/40 outline-none focus:border-gold"
-          />
-        </div>
-
-        <div className="space-y-1.5">
-          <p className="text-xs font-medium text-ivory/75">Vista previa del mensaje:</p>
-          <pre className="whitespace-pre-wrap rounded-xl border border-ivory/10 bg-emerald-night/60 p-3 font-sans text-xs leading-relaxed text-ivory/85">
-            {previewMessage}
-          </pre>
         </div>
       </div>
 

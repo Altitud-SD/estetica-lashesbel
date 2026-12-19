@@ -91,9 +91,7 @@ export function TimeSlotGrid() {
                 {isSelected ? (
                   <Check className="h-4 w-4 text-gold" />
                 ) : !isAvailable ? (
-                  <span className="text-[11px] font-medium">
-                    {slot.status === 'blocked' ? 'Pendiente' : 'Ocupado'}
-                  </span>
+                  <span className="text-[11px] font-medium">Reservado</span>
                 ) : null}
               </button>
             );

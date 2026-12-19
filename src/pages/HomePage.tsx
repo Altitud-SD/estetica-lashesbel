@@ -1,9 +1,11 @@
-import { BrandLogo, Button, ServicesSection, TurnosSection } from '@/components';
 import {
-  BEFORE_AFTER_GALLERY_DATA,
-  STUDIO_CONFIG,
-  TESTIMONIALS_DATA,
-} from '@/data';
+  BrandLogo,
+  Button,
+  ExperienciasSection,
+  ServicesSection,
+  TurnosSection,
+} from '@/components';
+import { STUDIO_CONFIG } from '@/data';
 
 export function HomePage() {
   return (
@@ -30,12 +32,7 @@ export function HomePage() {
 
       <ServicesSection />
 
-      <section id="experiencias" className="space-y-3 border-t border-stone pt-12">
-        <h2 className="text-2xl font-semibold text-emerald-deep">Experiencias</h2>
-        <p className="text-sm text-muted">
-          Resultados reales antes/después ({BEFORE_AFTER_GALLERY_DATA.length}) y testimonios de clientas ({TESTIMONIALS_DATA.length}).
-        </p>
-      </section>
+      <ExperienciasSection />
 
       <section id="contacto" className="space-y-3 border-t border-stone pt-12">
         <h2 className="text-2xl font-semibold text-emerald-deep">Contacto</h2>

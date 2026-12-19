@@ -1,8 +1,6 @@
 export interface Testimonial {
   id: string;
   clientName: string;
-  serviceName: string;
-  quote: string;
+  comment: string;
   rating: number;
-  dateLabel?: string;
 }
