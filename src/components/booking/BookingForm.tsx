@@ -75,7 +75,7 @@ export function BookingForm() {
       <div className="space-y-3.5">
         <div className="flex h-7 items-center justify-between gap-2">
           <span className="shrink-0 text-xs font-medium uppercase tracking-wider text-gold">
-            Tu reserva
+            Tu solicitud
           </span>
           <span
             className={cn(

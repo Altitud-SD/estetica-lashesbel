@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { RevealOnScroll } from '@/components/ui';
 import { WORK_SHOWCASE_PHOTOS } from '@/data';
 
 const COPIES = [0, 1, 2] as const;
@@ -88,48 +89,50 @@ export function BookingWorkShowcase() {
 
   return (
     <section id="trabajos" className="space-y-5 pt-6">
-      <div className="space-y-1">
+      <RevealOnScroll className="space-y-1">
         <span className="inline-block text-xs font-semibold uppercase tracking-widest text-gold-dark">
           Galería
         </span>
         <h2 className="text-2xl font-semibold tracking-tight text-emerald-deep sm:text-3xl">
           Trabajos
         </h2>
-      </div>
+      </RevealOnScroll>
 
-      <div
-        ref={trackRef}
-        onScroll={handleScroll}
-        onMouseEnter={() => {
-          isHoveredRef.current = true;
-        }}
-        onMouseLeave={() => {
-          isHoveredRef.current = false;
-        }}
-        onTouchStart={() => {
-          isHoveredRef.current = true;
-        }}
-        onTouchEnd={() => {
-          pauseUntilRef.current = performance.now() + 800;
-          isHoveredRef.current = false;
-        }}
-        className="no-scrollbar flex gap-3.5 overflow-x-auto pb-1"
-      >
-        {COPIES.flatMap((copyIdx) =>
-          WORK_SHOWCASE_PHOTOS.map((photo) => (
-            <div
-              key={`${copyIdx}-${photo.id}`}
-              className="relative aspect-[4/5] w-[68%] shrink-0 overflow-hidden rounded-2xl border border-stone bg-emerald-night shadow-xs sm:w-[44%] md:w-[31%] lg:w-[23.5%]"
-            >
-              <img
-                src={photo.src}
-                alt={photo.alt}
-                className="h-full w-full object-cover object-center"
-              />
-            </div>
-          )),
-        )}
-      </div>
+      <RevealOnScroll delay={0.1}>
+        <div
+          ref={trackRef}
+          onScroll={handleScroll}
+          onMouseEnter={() => {
+            isHoveredRef.current = true;
+          }}
+          onMouseLeave={() => {
+            isHoveredRef.current = false;
+          }}
+          onTouchStart={() => {
+            isHoveredRef.current = true;
+          }}
+          onTouchEnd={() => {
+            pauseUntilRef.current = performance.now() + 800;
+            isHoveredRef.current = false;
+          }}
+          className="no-scrollbar flex gap-3.5 overflow-x-auto pb-1"
+        >
+          {COPIES.flatMap((copyIdx) =>
+            WORK_SHOWCASE_PHOTOS.map((photo) => (
+              <div
+                key={`${copyIdx}-${photo.id}`}
+                className="relative aspect-[4/5] w-[68%] shrink-0 overflow-hidden rounded-2xl border border-stone bg-emerald-night shadow-xs sm:w-[44%] md:w-[31%] lg:w-[23.5%]"
+              >
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  className="h-full w-full object-cover object-center"
+                />
+              </div>
+            )),
+          )}
+        </div>
+      </RevealOnScroll>
     </section>
   );
 }
