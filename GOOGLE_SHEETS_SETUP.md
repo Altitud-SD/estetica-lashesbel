@@ -34,6 +34,9 @@ Columnas en la primera fila:
 - `Comentario` — texto de la reseña
 - `Estrellas` — número del `1` al `5`
 
+Opcionalmente podés agregar una fila especial para mostrar el puntaje real de Google Maps arriba de las reseñas:
+- `total` | `50` *(cantidad total de reseñas)* | `4.9` *(promedio de estrellas)*
+
 ---
 
 ## Cómo publicar cada hoja por separado

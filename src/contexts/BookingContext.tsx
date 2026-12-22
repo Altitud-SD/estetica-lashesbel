@@ -10,6 +10,7 @@ function findFirstAvailableDate(slots: TimeSlot[]): string | null {
 
 const HAS_SLOTS_CSV = Boolean(import.meta.env.VITE_SLOTS_CSV_URL?.trim());
 const HAS_SERVICES_CSV = Boolean(import.meta.env.VITE_SERVICES_CSV_URL?.trim());
+const AUTO_REFRESH_MS = 120_000;
 
 const INITIAL_SERVICES = HAS_SERVICES_CSV ? [] : SERVICES_DATA;
 
@@ -68,28 +69,43 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     if (!HAS_SLOTS_CSV) return;
 
     let cancelled = false;
-    fetchSlots()
-      .then((loadedSlots) => {
-        if (!cancelled) {
-          setSlotsError(null);
-          applySlotsResult(loadedSlots);
-        }
-      })
-      .catch((error: unknown) => {
-        if (!cancelled) {
-          setSlotsError(
-            error instanceof Error
-              ? error.message
-              : 'No pudimos actualizar los turnos disponibles.',
-          );
-        }
-      })
-      .finally(() => {
-        if (!cancelled) setIsLoadingSlots(false);
-      });
+
+    const syncSlots = () => {
+      fetchSlots()
+        .then((loadedSlots) => {
+          if (!cancelled) {
+            setSlotsError(null);
+            applySlotsResult(loadedSlots);
+          }
+        })
+        .catch((error: unknown) => {
+          if (!cancelled) {
+            setSlotsError(
+              error instanceof Error
+                ? error.message
+                : 'No pudimos actualizar los turnos disponibles.',
+            );
+          }
+        })
+        .finally(() => {
+          if (!cancelled) setIsLoadingSlots(false);
+        });
+    };
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        syncSlots();
+      }
+    };
+
+    syncSlots();
+    document.addEventListener('visibilitychange', handleVisibility);
+    const intervalId = window.setInterval(syncSlots, AUTO_REFRESH_MS);
 
     return () => {
       cancelled = true;
+      document.removeEventListener('visibilitychange', handleVisibility);
+      window.clearInterval(intervalId);
     };
   }, [applySlotsResult]);
 
@@ -97,63 +113,44 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     if (!HAS_SERVICES_CSV) return;
 
     let cancelled = false;
-    fetchServices()
-      .then((loadedServices) => {
-        if (!cancelled) {
-          setServicesError(null);
-          applyServicesResult(loadedServices);
-        }
-      })
-      .catch((error: unknown) => {
-        if (!cancelled) {
-          setServicesError(
-            error instanceof Error
-              ? error.message
-              : 'No pudimos cargar los servicios.',
-          );
-        }
-      })
-      .finally(() => {
-        if (!cancelled) setIsLoadingServices(false);
-      });
+
+    const syncServices = () => {
+      fetchServices()
+        .then((loadedServices) => {
+          if (!cancelled) {
+            setServicesError(null);
+            applyServicesResult(loadedServices);
+          }
+        })
+        .catch((error: unknown) => {
+          if (!cancelled) {
+            setServicesError(
+              error instanceof Error
+                ? error.message
+                : 'No pudimos cargar los servicios.',
+            );
+          }
+        })
+        .finally(() => {
+          if (!cancelled) setIsLoadingServices(false);
+        });
+    };
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        syncServices();
+      }
+    };
+
+    syncServices();
+    document.addEventListener('visibilitychange', handleVisibility);
+    const intervalId = window.setInterval(syncServices, AUTO_REFRESH_MS);
 
     return () => {
       cancelled = true;
+      document.removeEventListener('visibilitychange', handleVisibility);
+      window.clearInterval(intervalId);
     };
-  }, [applyServicesResult]);
-
-  const refreshSlots = useCallback(async () => {
-    setIsLoadingSlots(true);
-    setSlotsError(null);
-    try {
-      const loadedSlots = await fetchSlots();
-      applySlotsResult(loadedSlots);
-    } catch (error) {
-      setSlotsError(
-        error instanceof Error
-          ? error.message
-          : 'No pudimos actualizar los turnos disponibles.',
-      );
-    } finally {
-      setIsLoadingSlots(false);
-    }
-  }, [applySlotsResult]);
-
-  const refreshServices = useCallback(async () => {
-    setIsLoadingServices(true);
-    setServicesError(null);
-    try {
-      const loadedServices = await fetchServices();
-      applyServicesResult(loadedServices);
-    } catch (error) {
-      setServicesError(
-        error instanceof Error
-          ? error.message
-          : 'No pudimos cargar los servicios.',
-      );
-    } finally {
-      setIsLoadingServices(false);
-    }
   }, [applyServicesResult]);
 
   const selectService = useCallback((serviceId: string | null) => {
@@ -192,8 +189,6 @@ export function BookingProvider({ children }: { children: ReactNode }) {
       isLoadingServices,
       slotsError,
       servicesError,
-      refreshSlots,
-      refreshServices,
       selectService,
       selectDate,
       selectSlot,
@@ -208,8 +203,6 @@ export function BookingProvider({ children }: { children: ReactNode }) {
       isLoadingServices,
       slotsError,
       servicesError,
-      refreshSlots,
-      refreshServices,
       selectService,
       selectDate,
       selectSlot,

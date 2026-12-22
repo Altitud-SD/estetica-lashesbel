@@ -56,6 +56,14 @@
   color: transparent;
 }
 
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -73,10 +81,10 @@
 .lash-daypicker .rdp-root {
   --rdp-accent-color: var(--color-emerald-deep);
   --rdp-accent-background-color: var(--color-sage-mist);
-  --rdp-day-height: 40px;
-  --rdp-day-width: 40px;
-  --rdp-day_button-height: 38px;
-  --rdp-day_button-width: 38px;
+  --rdp-day-height: 36px;
+  --rdp-day-width: 36px;
+  --rdp-day_button-height: 34px;
+  --rdp-day_button-width: 34px;
   --rdp-selected-border: 2px solid var(--color-gold-dark);
   --rdp-today-color: var(--color-gold-dark);
   --rdp-disabled-opacity: 0.35;

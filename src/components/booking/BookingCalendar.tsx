@@ -43,11 +43,12 @@ export function BookingCalendar() {
           modifiersClassNames={{
             available: 'rdp-available',
           }}
+          fixedWeeks
           showOutsideDays={false}
         />
       </div>
 
-      <div className="flex flex-wrap items-center gap-4 border-t border-stone pt-3 text-xs text-muted">
+      <div className="flex flex-wrap items-center gap-4 pt-1 text-xs text-muted">
         <span className="inline-flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-sage-mist ring-1 ring-emerald-deep/30" />
           Con turnos disponibles

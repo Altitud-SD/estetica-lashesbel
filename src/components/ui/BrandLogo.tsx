@@ -11,7 +11,7 @@ interface BrandLogoProps {
 
 const SIZE_MAP: Record<NonNullable<BrandLogoProps['size']>, string> = {
   sm: 'h-8 w-8',
-  md: 'h-10 w-10',
+  md: 'h-9 w-9',
   lg: 'h-16 w-16',
   xl: 'h-24 w-24',
 };
@@ -28,7 +28,7 @@ export function BrandLogo({
   const lineRightGradId = `lb-line-right-${uid}`;
 
   return (
-    <span className={cn('inline-flex items-center gap-2.5 select-none', className)}>
+    <span className={cn('inline-flex items-center gap-3 select-none', className)}>
       <svg
         viewBox={showOrnament ? '0 0 120 138' : '0 0 120 116'}
         fill="none"
@@ -88,7 +88,7 @@ export function BrandLogo({
       </svg>
 
       {showText && (
-        <span className="text-lg font-semibold tracking-wide text-gradient-gold">
+        <span className="text-2xl font-semibold tracking-wide text-gradient-gold">
           {STUDIO_CONFIG.brandName}
         </span>
       )}

@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { RefreshCw, Sparkles } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui';
 import { useBooking, useServicesFilter, type CategoryFilter } from '@/hooks';
 import type { ServiceCategory } from '@/types';
@@ -15,13 +15,8 @@ const CATEGORY_LABELS: Record<ServiceCategory, string> = {
 };
 
 export function ServicesSection() {
-  const {
-    services,
-    isLoadingServices,
-    servicesError,
-    refreshServices,
-    selectService,
-  } = useBooking();
+  const { services, isLoadingServices, servicesError, selectService } =
+    useBooking();
   const { selectedCategory, setSelectedCategory, filteredServices } =
     useServicesFilter(services);
 
@@ -44,30 +39,17 @@ export function ServicesSection() {
   }
 
   return (
-    <section id="servicios" className="space-y-8 border-t border-stone pt-12">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="space-y-2">
-          <span className="inline-block text-xs font-semibold uppercase tracking-widest text-gold-dark">
-            Catálogo
-          </span>
-          <h2 className="text-2xl font-semibold tracking-tight text-emerald-deep sm:text-3xl">
-            Servicios y valores
-          </h2>
-          <p className="max-w-xl text-sm text-muted">
-            Elegí el tratamiento ideal para tu mirada y preseleccionalo directo en tu reserva.
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => void refreshServices()}
-          disabled={isLoadingServices}
-          title="Actualizar lista de servicios"
-          className="inline-flex items-center gap-1.5 rounded-full border border-stone bg-ivory px-3.5 py-1.5 text-xs font-medium text-emerald-deep transition-colors hover:border-gold-dark hover:bg-gold-tint cursor-pointer disabled:opacity-50"
-        >
-          <RefreshCw className={cn('h-3.5 w-3.5', isLoadingServices && 'animate-spin')} />
-          Actualizar servicios
-        </button>
+    <section id="servicios" className="space-y-8 pt-6">
+      <div className="space-y-2">
+        <span className="inline-block text-xs font-semibold uppercase tracking-widest text-gold-dark">
+          Catálogo
+        </span>
+        <h2 className="text-2xl font-semibold tracking-tight text-emerald-deep sm:text-3xl">
+          Servicios y valores
+        </h2>
+        <p className="max-w-xl text-sm text-muted">
+          Elegí el tratamiento ideal para tu mirada y preseleccionalo directo en tu reserva.
+        </p>
       </div>
 
       {servicesError && (

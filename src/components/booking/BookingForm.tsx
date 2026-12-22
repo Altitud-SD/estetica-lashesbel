@@ -1,13 +1,20 @@
-import { useMemo, type FormEvent } from 'react';
-import { CalendarDays, MessageCircle, Sparkles } from 'lucide-react';
+import { useMemo, useState, type FormEvent } from 'react';
+import { CalendarDays, MessageCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui';
 import { useBooking, useWhatsApp } from '@/hooks';
-import { formatAppointmentDate, formatPrice } from '@/utils';
+import {
+  cn,
+  formatAppointmentDate,
+  formatCompactAppointmentDate,
+  formatPrice,
+} from '@/utils';
 
 export function BookingForm() {
   const { draft, services, slots, selectService, updateClientInfo } = useBooking();
   const { openWhatsApp } = useWhatsApp();
+  const [isNameFocused, setIsNameFocused] = useState(false);
+  const [isNotesFocused, setIsNotesFocused] = useState(false);
 
   const selectedService = useMemo(
     () => services.find((s) => s.id === draft.serviceId) ?? null,
@@ -24,17 +31,28 @@ export function BookingForm() {
     [draft.selectedDate],
   );
 
+  const compactDateLabel = useMemo(
+    () =>
+      draft.selectedDate
+        ? formatCompactAppointmentDate(draft.selectedDate)
+        : undefined,
+    [draft.selectedDate],
+  );
+
+  const isNameFloating = isNameFocused || draft.clientName.length > 0;
+  const isNotesFloating = isNotesFocused || draft.notes.length > 0;
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     if (!selectedSlot || !dateLabel) {
-      toast.error('Elegí primero un día y un horario disponible.');
+      toast.error('Elegí un día y un horario disponible.');
       return;
     }
 
     const trimmedName = draft.clientName.trim();
     if (!trimmedName) {
-      toast.error('Ingresá tu nombre para personalizar el mensaje.');
+      toast.error('Ingresá tu nombre.');
       return;
     }
 
@@ -43,6 +61,7 @@ export function BookingForm() {
       serviceName: selectedService?.name,
       dateLabel,
       timeLabel: selectedSlot.time,
+      customNote: draft.notes.trim() || undefined,
     });
 
     toast.success('Abriendo WhatsApp con tu solicitud de turno.');
@@ -51,20 +70,28 @@ export function BookingForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex h-full flex-col justify-between gap-5 rounded-2xl border border-gold-dark/30 bg-gradient-emerald-radial p-6 text-ivory shadow-md"
+      className="flex min-w-0 flex-1 flex-col justify-between gap-4 rounded-2xl border border-gold-dark/30 bg-gradient-emerald-radial p-5 text-ivory shadow-md sm:p-6"
     >
-      <div className="space-y-4">
-        <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-gold">
-            <Sparkles className="h-3.5 w-3.5" />
+      <div className="space-y-3.5">
+        <div className="flex h-7 items-center justify-between gap-2">
+          <span className="shrink-0 text-xs font-medium uppercase tracking-wider text-gold">
             Tu reserva
           </span>
-          {selectedSlot && dateLabel && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-night/70 px-3 py-1 text-xs text-gold-light ring-1 ring-gold-dark/40">
-              <CalendarDays className="h-3.5 w-3.5" />
-              {dateLabel} · {selectedSlot.time} hs
+          <span
+            className={cn(
+              'inline-flex h-7 w-[172px] shrink-0 items-center justify-center gap-1.5 rounded-full px-2.5 text-xs whitespace-nowrap transition-colors',
+              selectedSlot && compactDateLabel
+                ? 'bg-emerald-night/70 text-gold-light ring-1 ring-gold-dark/40'
+                : 'bg-emerald-night/35 text-ivory/50 ring-1 ring-ivory/10',
+            )}
+          >
+            <CalendarDays className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">
+              {selectedSlot && compactDateLabel
+                ? `${compactDateLabel} · ${selectedSlot.time} hs`
+                : 'Sin horario'}
             </span>
-          )}
+          </span>
         </div>
 
         <div className="space-y-1.5">
@@ -86,18 +113,51 @@ export function BookingForm() {
           </select>
         </div>
 
-        <div className="space-y-1.5">
-          <label htmlFor="booking-name" className="block text-xs font-medium text-ivory/80">
-            Tu nombre
-          </label>
+        <div className="relative">
           <input
             id="booking-name"
             type="text"
-            placeholder="Ej: Valentina Pérez"
+            aria-required="true"
             value={draft.clientName}
+            onFocus={() => setIsNameFocused(true)}
+            onBlur={() => setIsNameFocused(false)}
             onChange={(e) => updateClientInfo({ clientName: e.target.value })}
-            className="w-full rounded-xl border border-gold-dark/30 bg-emerald-night/80 px-3.5 py-2.5 text-sm text-ivory placeholder:text-ivory/40 outline-none focus:border-gold"
+            className="w-full rounded-xl border border-gold-dark/30 bg-emerald-night/80 px-3.5 pt-5 pb-2 text-sm text-ivory outline-none transition-colors focus:border-gold"
           />
+          <label
+            htmlFor="booking-name"
+            className={cn(
+              'pointer-events-none absolute left-3.5 transition-all duration-150',
+              isNameFloating
+                ? 'top-1.5 text-[11px] font-medium text-gold-light'
+                : 'top-1/2 -translate-y-1/2 text-sm text-ivory/60',
+            )}
+          >
+            Nombre <span className="text-ash">*</span>
+          </label>
+        </div>
+
+        <div className="relative">
+          <input
+            id="booking-notes"
+            type="text"
+            value={draft.notes}
+            onFocus={() => setIsNotesFocused(true)}
+            onBlur={() => setIsNotesFocused(false)}
+            onChange={(e) => updateClientInfo({ notes: e.target.value })}
+            className="w-full rounded-xl border border-gold-dark/30 bg-emerald-night/80 px-3.5 pt-5 pb-2 text-sm text-ivory outline-none transition-colors focus:border-gold"
+          />
+          <label
+            htmlFor="booking-notes"
+            className={cn(
+              'pointer-events-none absolute left-3.5 transition-all duration-150',
+              isNotesFloating
+                ? 'top-1.5 text-[11px] font-medium text-gold-light'
+                : 'top-1/2 -translate-y-1/2 text-sm text-ivory/60',
+            )}
+          >
+            Comentario adicional (opcional)
+          </label>
         </div>
       </div>
 
