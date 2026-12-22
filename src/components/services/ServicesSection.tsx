@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { Star } from 'lucide-react';
 import { Button, RevealOnScroll } from '@/components/ui';
 import { useBooking } from '@/hooks';
 import type { LashService, ServiceCategory } from '@/types';
@@ -113,8 +114,14 @@ export function ServicesSection() {
                         y={12}
                         className="flex flex-wrap items-center justify-between gap-3 border-b border-stone py-3.5"
                       >
-                        <span className="text-[15px] font-medium text-ink">
-                          {service.name}
+                        <span className="inline-flex items-center gap-1.5 text-[15px] font-medium text-ink">
+                          {service.featured && (
+                            <Star
+                              className="h-3.5 w-3.5 shrink-0 fill-gold text-gold-dark"
+                              aria-label="Destacado"
+                            />
+                          )}
+                          <span>{service.name}</span>
                         </span>
 
                         <div className="ml-auto flex items-center gap-3.5">
