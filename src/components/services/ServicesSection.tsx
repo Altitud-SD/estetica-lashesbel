@@ -91,7 +91,7 @@ export function ServicesSection() {
             </div>
           ) : groupedServices.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-stone bg-white/60 p-8 text-center text-sm text-muted">
-              Todavía no hay servicios cargados en esta categoría.
+              Todavía no hay servicios cargados.
             </div>
           ) : (
             <div className="space-y-8">

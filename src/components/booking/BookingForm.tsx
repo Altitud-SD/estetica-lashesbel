@@ -104,6 +104,9 @@ export function BookingForm() {
             onChange={(e) => selectService(e.target.value || null)}
             className="w-full rounded-xl border border-gold-dark/30 bg-emerald-night/80 px-3.5 py-2.5 text-sm text-ivory outline-none focus:border-gold"
           >
+            {services.length === 0 && (
+              <option value="">Sin servicios cargados</option>
+            )}
             {services.map((service) => (
               <option key={service.id} value={service.id}>
                 {service.name}
