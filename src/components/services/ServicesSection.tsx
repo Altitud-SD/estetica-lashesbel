@@ -117,7 +117,7 @@ export function ServicesSection() {
                         <span className="inline-flex items-center gap-1.5 text-[15px] font-medium text-ink">
                           {service.featured && (
                             <Star
-                              className="h-3.5 w-3.5 shrink-0 fill-gold text-gold-dark"
+                              className="h-4 w-4 shrink-0 fill-gold text-gold"
                               aria-label="Destacado"
                             />
                           )}
