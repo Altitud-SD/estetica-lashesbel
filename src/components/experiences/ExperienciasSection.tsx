@@ -7,7 +7,7 @@ import { BeforeAfterCompare } from './BeforeAfterCompare';
 
 export function ExperienciasSection() {
   const { testimonials, isLoading, error } = useTestimonials();
-  const visibleTestimonials = testimonials.slice(0, 5);
+  const visibleTestimonials = testimonials.slice(0, 6);
 
   return (
     <section id="resenas" className="space-y-6 pt-2">
