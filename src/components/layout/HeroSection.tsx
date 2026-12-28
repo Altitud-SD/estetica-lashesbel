@@ -21,7 +21,7 @@ export function HeroSection() {
           repeatType: 'reverse',
           ease: 'easeInOut',
         }}
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right md:object-center"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[55%_center] md:object-center"
       />
       <div
         aria-hidden="true"

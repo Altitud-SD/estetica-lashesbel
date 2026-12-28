@@ -59,7 +59,7 @@ export function ServicesSection() {
   }
 
   return (
-    <section id="servicios" className="space-y-8 pt-6">
+    <section id="servicios" className="space-y-6 pt-2">
       <RevealOnScroll className="space-y-2">
         <span className="inline-block text-xs font-semibold uppercase tracking-widest text-gold-dark">
           Catálogo
@@ -112,20 +112,20 @@ export function ServicesSection() {
                         key={service.id}
                         delay={itemIndex * 0.04}
                         y={12}
-                        className="flex flex-wrap items-center justify-between gap-3 border-b border-stone py-3.5"
+                        className="flex items-start justify-between gap-5 border-b border-stone py-3.5 sm:items-center sm:gap-8"
                       >
-                        <span className="inline-flex items-center gap-1.5 text-[15px] font-medium text-ink">
+                        <span className="inline-flex min-w-0 flex-1 items-start gap-1.5 text-[15px] leading-snug font-medium text-ink">
                           {service.featured && (
                             <Star
-                              className="h-4 w-4 shrink-0 fill-gold text-gold"
+                              className="mt-0.5 h-4 w-4 shrink-0 fill-gold text-gold"
                               aria-label="Destacado"
                             />
                           )}
                           <span>{service.name}</span>
                         </span>
 
-                        <div className="ml-auto flex items-center gap-3.5">
-                          <span className="text-base font-semibold tabular-nums text-emerald-deep">
+                        <div className="flex shrink-0 items-center gap-3 sm:gap-3.5">
+                          <span className="whitespace-nowrap text-base font-semibold tabular-nums text-emerald-deep">
                             {service.price > 0
                               ? formatPrice(service.price)
                               : 'Consultar'}

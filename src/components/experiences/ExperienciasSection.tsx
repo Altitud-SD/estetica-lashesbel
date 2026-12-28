@@ -7,9 +7,10 @@ import { BeforeAfterCompare } from './BeforeAfterCompare';
 
 export function ExperienciasSection() {
   const { testimonials, isLoading, error } = useTestimonials();
+  const visibleTestimonials = testimonials.slice(0, 5);
 
   return (
-    <section id="resenas" className="space-y-8 pt-6">
+    <section id="resenas" className="space-y-6 pt-2">
       <RevealOnScroll className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-2">
           <span className="inline-block text-xs font-semibold uppercase tracking-widest text-gold-dark">
@@ -46,13 +47,13 @@ export function ExperienciasSection() {
             <div key={idx} className="h-36 animate-pulse rounded-2xl bg-sand" />
           ))}
         </div>
-      ) : testimonials.length === 0 ? (
+      ) : visibleTestimonials.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-stone bg-white/60 p-8 text-center text-sm text-muted">
           Todavía no hay reseñas cargadas.
         </div>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {testimonials.map((item, index) => (
+          {visibleTestimonials.map((item, index) => (
             <RevealOnScroll
               key={item.id}
               delay={0.05 + index * 0.07}

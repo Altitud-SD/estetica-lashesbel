@@ -8,7 +8,7 @@ export function TurnosSection() {
   const { slotsError } = useBooking();
 
   return (
-    <section id="turnos" className="space-y-8 pt-4">
+    <section id="turnos" className="space-y-6 pt-2">
       <RevealOnScroll className="space-y-2">
         <span className="inline-block text-xs font-semibold uppercase tracking-widest text-gold-dark">
           Agenda online

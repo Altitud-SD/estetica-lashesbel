@@ -88,7 +88,7 @@ export function BookingWorkShowcase() {
   }
 
   return (
-    <section id="trabajos" className="space-y-5 pt-6">
+    <section id="trabajos" className="space-y-4 pt-2">
       <RevealOnScroll className="space-y-1">
         <span className="inline-block text-xs font-semibold uppercase tracking-widest text-gold-dark">
           Galería

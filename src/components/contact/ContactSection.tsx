@@ -7,7 +7,7 @@ export function ContactSection() {
   const { getWhatsAppLink } = useWhatsApp();
 
   return (
-    <section id="contacto" className="space-y-8 pt-6">
+    <section id="contacto" className="space-y-6 pt-2">
       <RevealOnScroll className="space-y-2">
         <span className="inline-block text-xs font-semibold uppercase tracking-widest text-gold-dark">
           ¿Dónde encontrarnos?
